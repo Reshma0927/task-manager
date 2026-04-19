@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+const BASE_URL = "https://task-manager-cpgi.onrender.com";
 
 function Dashboard(){
 
@@ -10,7 +11,7 @@ function Dashboard(){
 
   // ADD TASK
   const addTask = async ()=>{
-    await axios.post("http://localhost:5000/api/tasks/add",{
+   await axios.post(`${BASE_URL}/api/tasks/add`,{
       title: task,
       userId
     });
@@ -20,8 +21,7 @@ function Dashboard(){
   // GET TASKS
   const getTasks = async ()=>{
   try{
-    const res = await axios.get(`http://localhost:5000/api/tasks/${userId}`);
-    console.log(res.data); // 👈 ADD THIS
+const res = await axios.get(`${BASE_URL}/api/tasks/${userId}`);    console.log(res.data); // 👈 ADD THIS
     setTasks(res.data);
   }catch(err){
     console.log(err); // 👈 ADD THIS
@@ -30,8 +30,7 @@ function Dashboard(){
 
   // DELETE TASK
   const deleteTask = async (id)=>{
-    await axios.delete(`http://localhost:5000/api/tasks/${id}`);
-    getTasks();
+await axios.delete(`${BASE_URL}/api/tasks/${id}`);    getTasks();
   };
 
   useEffect(()=>{

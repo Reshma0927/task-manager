@@ -2,6 +2,7 @@ import "../styles/auth.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import axios from "axios";
+const BASE_URL ="https://task-manager-cpgi.onrender.com";
 
 function Signup(){
   const navigate = useNavigate();
@@ -10,10 +11,10 @@ function Signup(){
   const [password,setPassword] = useState("");
 
   const signup = async ()=>{
-    const res = await axios.post("http://localhost:5000/api/auth/signup",{
-      email,
-      password
-    });
+    const res = await axios.post(`${BASE_URL}/api/auth/signup`,{
+  email,
+  password
+});
 
     alert(res.data);
     navigate("/");
