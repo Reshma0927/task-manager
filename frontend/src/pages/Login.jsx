@@ -1,8 +1,8 @@
 import "../styles/auth.css";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
-import { useEffect } from "react";
+
 const BASE_URL = "https://task-manager-cpgi.onrender.com";
 
 function Login(){
@@ -11,20 +11,43 @@ function Login(){
   const [email,setEmail] = useState("");
   const [password,setPassword] = useState("");
 
-  
+  const login = async (e) => {
+    e.preventDefault();
 
-  const login = async ()=>{
-    const res = await axios.post(`${BASE_URL}/api/auth/login`,{
-  email,
-  password
-});
+    try {
+      const res = await axios.post(`${BASE_URL}/api/auth/login`, {
+        email,
+        password
+      });
 
-    alert(res.data);
+      console.log(res.data);
 
-    if(res.data === "Login success"){
-      navigate("/dashboard");
+      navigate("/dashboard"); // ✅ redirect works now
+
+    } catch (err) {
+      console.log(err);
+      alert("Login failed");
     }
   };
+
+  // ✅ FIXED useEffect (MUST be BEFORE return)
+  useEffect(() => {
+    const light = document.createElement("div");
+    light.className = "cursor-light";
+    document.body.appendChild(light);
+
+    const move = (e) => {
+      light.style.left = e.clientX + "px";
+      light.style.top = e.clientY + "px";
+    };
+
+    document.addEventListener("mousemove", move);
+
+    return () => {
+      document.removeEventListener("mousemove", move);
+      document.body.removeChild(light);
+    };
+  }, []);
 
   return(
     <div className="container">
@@ -45,29 +68,12 @@ function Login(){
         <button onClick={login}>Login</button>
 
         <div className="link">
-          Don't have an account? 
+          Don't have an account?
           <span onClick={()=>navigate("/signup")}> Signup</span>
         </div>
       </div>
     </div>
   );
-  useEffect(() => {
-  const light = document.createElement("div");
-  light.className = "cursor-light";
-  document.body.appendChild(light);
-
-  const move = (e) => {
-    light.style.left = e.clientX + "px";
-    light.style.top = e.clientY + "px";
-  };
-
-  document.addEventListener("mousemove", move);
-
-  return () => {
-    document.removeEventListener("mousemove", move);
-    document.body.removeChild(light);
-  };
-}, []);
 }
 
 export default Login;
